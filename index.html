@@ -240,7 +240,7 @@ section{padding:56px 0 8px}
 .tier i{width:22px;height:6px;border-radius:99px;background:var(--line);display:inline-block}
 .tier i.on{background:var(--accent)}
 .gear-actions{display:flex;gap:8px}
-.gear-actions .btn{flex:1;justify-content:center;min-height:44px;padding:10px 8px;font-size:.92rem}
+.gear-actions .btn{flex:1;justify-content:center;min-height:44px;padding:10px 8px;font-size:.92rem;text-align:center;line-height:1.4}
 .gear-note{color:var(--muted);font-size:.9rem;margin-top:18px}
 
 .toast{
@@ -433,7 +433,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:34px 0 46px;colo
       </div>
       <div class="chips" id="gearChips" role="group" aria-label="依用途篩選器材" style="margin:0 0 22px"></div>
       <div class="gear-grid" id="gearGrid"></div>
-      <p class="gear-note">「複製搜尋關鍵字」可直接貼到你常用的購物平台比價，先比較規格與評價，再決定要不要下手。</p>
+      <p class="gear-note">點任一器材的按鈕，會直接在新分頁開啟 momo購物網的關鍵字搜尋結果，先比較規格、評價與價格，再決定要不要下手。</p>
     </div>
   </section>
 
@@ -464,8 +464,8 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:34px 0 46px;colo
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-/* 導購連結：把聯盟行銷 / 商店連結填進 AFFILIATE_LINKS，
-   留空的品項會顯示「複製搜尋關鍵字」按鈕 */
+/* 導購連結：預設直接連到 momo購物網的關鍵字搜尋結果；
+   若之後有聯盟行銷 / 商店連結，填進 AFFILIATE_LINKS 即可覆蓋該品項 */
 var AFFILIATE_LINKS = {
   dumbbell: '', yogaMat: '', band: '', roller: '',
   massageGun: '', watch: '', runningShoes: '', bottle: ''
@@ -786,9 +786,8 @@ function renderGear(){
   $('#gearGrid').innerHTML = list.map(function(g){
     var link = AFFILIATE_LINKS[g.key];
     var bars = [1,2,3].map(function(i){ return '<i class="' + (i<=g.tier?'on':'') + '"></i>'; }).join('');
-    var action = link
-      ? '<a class="btn volt" href="' + link + '" target="_blank" rel="noopener sponsored" data-gear="' + g.name + '">前往選購 →</a>'
-      : '<button type="button" class="btn volt" data-kw="' + g.kw + '" data-gear="' + g.name + '">複製搜尋關鍵字</button>';
+    var momoUrl = 'https://m.momoshop.com.tw/search.momo?searchKeyword=' + encodeURIComponent(g.kw);
+    var action = '<a class="btn volt" href="' + (link || momoUrl) + '" target="_blank" rel="noopener' + (link ? ' sponsored' : '') + '" data-gear="' + g.name + '" data-kw="' + g.kw + '" aria-label="在 momo購物網搜尋' + g.kw + '（新分頁）">momo 搜尋：' + g.kw + ' →</a>';
     return '<article class="gear-card">' +
       '<div class="gear-top"><span class="gear-ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + g.icon + '</svg></span>' +
       '<div><span class="for">' + g.goal + '</span><h3>' + g.name + '</h3></div></div>' +
@@ -798,8 +797,7 @@ function renderGear(){
   }).join('');
   Array.prototype.forEach.call(document.querySelectorAll('#gearGrid [data-gear]'), function(el){
     el.addEventListener('click', function(){
-      trackEvent('gear_click', { item_name: el.dataset.gear });
-      if (el.dataset.kw) copyText(el.dataset.kw, '已複製：' + el.dataset.kw);
+      trackEvent('gear_click', { item_name: el.dataset.gear, destination: 'momo', keyword: el.dataset.kw });
     });
   });
 }
