@@ -81,8 +81,6 @@ a{color:inherit}
   display:inline-flex;align-items:center;min-height:40px;
 }
 .nav a:hover{background:var(--chip)}
-.nav a.cta{background:var(--volt);color:var(--volt-ink)}
-.nav a.cta:hover{filter:brightness(.96)}
 
 /* ---------- hero ---------- */
 .hero{padding:44px 0 8px}
@@ -245,24 +243,6 @@ section{padding:56px 0 8px}
 .gear-actions .btn{flex:1;justify-content:center;min-height:44px;padding:10px 8px;font-size:.92rem}
 .gear-note{color:var(--muted);font-size:.9rem;margin-top:18px}
 
-/* setup */
-.setup-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;min-width:0}
-.panel h3{margin:0 0 6px;font-size:1.25rem}
-.panel p{color:var(--muted);margin:0 0 16px;font-size:.95rem}
-.panel ol{margin:0;padding-left:1.3em}
-.panel ol li{margin:10px 0}
-.panel code{background:var(--chip);padding:2px 8px;border-radius:6px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
-.ga-row{display:flex;gap:10px;flex-wrap:wrap}
-.ga-row input{
-  flex:1 1 200px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);
-  font-family:ui-monospace,Menlo,monospace;
-}
-pre.snippet{
-  background:#0d1511;color:#d8f5c8;border-radius:14px;padding:18px;overflow-x:auto;
-  font-size:.8rem;line-height:1.7;margin:16px 0 0;white-space:pre;max-width:100%;
-}
-.panel code{overflow-wrap:anywhere}
 .toast{
   position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font-weight:800;
@@ -325,7 +305,6 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:34px 0 46px;colo
   .articles-layout{grid-template-columns:1fr}
   .hot{position:static;order:-1}
   .gear-grid{grid-template-columns:repeat(2,1fr)}
-  .setup-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:600px){
   .wrap{width:calc(100% - 32px)}
@@ -358,7 +337,6 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:34px 0 46px;colo
       <a href="#articles">文章導覽</a>
       <a href="#hot">熱門閱讀</a>
       <a href="#gear">器材導購</a>
-      <a class="cta" href="#setup">GA・上線</a>
     </nav>
   </div>
 </header>
@@ -455,49 +433,17 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:34px 0 46px;colo
       </div>
       <div class="chips" id="gearChips" role="group" aria-label="依用途篩選器材" style="margin:0 0 22px"></div>
       <div class="gear-grid" id="gearGrid"></div>
-      <p class="gear-note">「複製搜尋關鍵字」可直接貼到你常用的購物平台比價；站長可在程式碼的 <code>AFFILIATE_LINKS</code> 填入聯盟行銷連結，點擊會自動送出 GA 事件。</p>
+      <p class="gear-note">「複製搜尋關鍵字」可直接貼到你常用的購物平台比價，先比較規格與評價，再決定要不要下手。</p>
     </div>
   </section>
 
-  <!-- SETUP: GA + GITHUB -->
-  <section id="setup" class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="kicker">Go Live</span>
-        <h2>加入 GA・放上 GitHub</h2>
-      </div>
-      <p>這個網站就是單一 <code>index.html</code> 加上 <code>assets/</code> 圖片資料夾，不需要建置工具，GitHub Pages 直接就能上線。</p>
-    </div>
-    <div class="setup-grid">
-      <div class="panel">
-        <h3>1・Google Analytics 已設定</h3>
-        <p>GA4 評估 ID <code>G-0574G9H78H</code> 已埋入 <code>index.html</code> 的 <code>&lt;head&gt;</code>，並內建追蹤：分類篩選、Tag 點擊、文章開啟、器材點擊。下方可複製同一份設定備用。</p>
-        <div class="ga-row">
-          <input id="gaInput" type="text" value="G-0574G9H78H" placeholder="G-XXXXXXXXXX" aria-label="GA4 評估 ID" autocomplete="off">
-          <button class="btn" id="gaCopy" type="button">複製 GA 設定</button>
-        </div>
-        <pre class="snippet" id="gaSnippet"></pre>
-      </div>
-      <div class="panel">
-        <h3>2・下載並部署到 GitHub Pages</h3>
-        <ol>
-          <li>按下方按鈕下載 <code>index.html</code>，連同 <code>assets/</code> 圖片資料夾一起保留。</li>
-          <li>在 GitHub 建立新 repository（例如 <code>move-life</code>），把檔案上傳到根目錄。</li>
-          <li>進 repo 的 <b>Settings → Pages</b>，Source 選 <b>Deploy from a branch</b>，Branch 選 <code>main</code> / <code>(root)</code>。</li>
-          <li>等一兩分鐘，網站就會出現在 <code>你的帳號.github.io/move-life</code>。</li>
-          <li>GA 已設定完成（G-0574G9H78H）；上線後回到 GA 即時報表確認有流量進來。</li>
-        </ol>
-        <p style="margin-top:18px"><button class="btn volt" id="downloadBtn" type="button">⬇ 下載 index.html</button></p>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap foot-in">
     <span><b style="color:var(--ink)">動起來 MOVE</b>・運動生活誌 — 訓練前請依自身狀況調整強度，身體不適時先休息並諮詢專業人員。</span>
     <nav aria-label="頁尾導覽">
-      <a href="#categories">分類</a><a href="#articles">文章</a><a href="#hot">熱門</a><a href="#gear">器材</a><a href="#setup">上線設定</a>
+      <a href="#categories">分類</a><a href="#articles">文章</a><a href="#hot">熱門</a><a href="#gear">器材</a>
     </nav>
   </div>
 </footer>
@@ -518,12 +464,8 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:34px 0 46px;colo
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ================================================================
-   站長設定區（上 GitHub 前改這裡就好）
-   1. GA ID：已在 <head> 設定為 G-0574G9H78H
-   2. 導購連結：把聯盟行銷 / 商店連結填進 AFFILIATE_LINKS，
-      留空的品項會顯示「複製搜尋關鍵字」按鈕
-   ================================================================ */
+/* 導購連結：把聯盟行銷 / 商店連結填進 AFFILIATE_LINKS，
+   留空的品項會顯示「複製搜尋關鍵字」按鈕 */
 var AFFILIATE_LINKS = {
   dumbbell: '', yogaMat: '', band: '', roller: '',
   massageGun: '', watch: '', runningShoes: '', bottle: ''
@@ -949,38 +891,6 @@ $('#sortSelect').addEventListener('change', function(e){
   renderArticles();
 });
 
-/* ---------- GA setup + download ---------- */
-function gaSnippet(id){
-  return "<!-- Google Analytics (GA4) -->\n" +
-    '<script async src="https://www.googletagmanager.com/gtag/js?id=' + id + '"><\/script>\n' +
-    '<script>\n  window.dataLayer = window.dataLayer || [];\n' +
-    '  function gtag(){dataLayer.push(arguments);}\n' +
-    "  gtag('js', new Date());\n" +
-    "  gtag('config', '" + id + "');\n<\/script>";
-}
-function refreshGa(){
-  var id = $('#gaInput').value.trim() || 'G-XXXXXXXXXX';
-  $('#gaSnippet').textContent = gaSnippet(id);
-  return id;
-}
-$('#gaInput').addEventListener('input', refreshGa);
-$('#gaCopy').addEventListener('click', function(){
-  var id = refreshGa();
-  copyText(gaSnippet(id), id.indexOf('XXXX') > -1 ? '已複製範本，記得換成你的 GA ID' : 'GA 設定已複製，貼到 <head> 即可');
-  trackEvent('ga_snippet_copy', {});
-});
-$('#downloadBtn').addEventListener('click', function(){
-  var html = '<!doctype html>\n' + document.documentElement.outerHTML;
-  var blob = new Blob([html], { type:'text/html;charset=utf-8' });
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'index.html';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
-  trackEvent('download_html', {});
-  toast('index.html 已下載，記得連同 assets/ 資料夾一起上傳 GitHub');
-});
-
 /* ---------- init ---------- */
 $('#statArticles').textContent = ARTICLES.length;
 $('#statCats').textContent = CATEGORIES.length;
@@ -992,7 +902,6 @@ renderArticles();
 renderHot();
 renderGearChips();
 renderGear();
-refreshGa();
 </script>
 </body>
 </html>
